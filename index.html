@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>零壓力街搭安全檢查表｜Stock60s</title>
+  <meta name="description" content="一張零壓力街搭檢查表，幫你用真誠、禮貌、可拒絕的方式開始對話。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070a0e;
+      --panel: #101720;
+      --panel2: #151d27;
+      --silver: #d7dde5;
+      --silver-soft: rgba(215,221,229,.72);
+      --gold: #d8b766;
+      --gold2: #f4dc9a;
+      --line: rgba(216,183,102,.18);
+      --line2: rgba(215,221,229,.22);
+      --text: #f0eadc;
+      --muted: rgba(240,234,220,.68);
+      --faint: rgba(240,234,220,.42);
+      --danger: #ef4444;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 70% -10%, rgba(216,183,102,.13), transparent 34rem),
+        linear-gradient(180deg, #070a0e 0%, #090d12 46%, #05070a 100%);
+      color: var(--text);
+      font-family: "Noto Sans TC", sans-serif;
+      line-height: 1.85;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(215,221,229,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(216,183,102,.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+    .page { position: relative; z-index: 1; }
+    .hero {
+      min-height: 92svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, .72fr);
+      gap: 0;
+      align-items: end;
+      padding: 70px clamp(22px, 7vw, 88px);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .copy {
+      position: relative;
+      z-index: 2;
+      padding-right: clamp(0px, 4vw, 44px);
+    }
+    .copy::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 126px;
+      width: clamp(76px, 10vw, 132px);
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), rgba(215,221,229,.2), transparent);
+      transform: translateX(46%);
+    }
+    .brand {
+      color: var(--gold);
+      font: 600 12px/1.5 "IBM Plex Mono", monospace;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    h1 {
+      margin: 0;
+      max-width: 940px;
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(42px, 7.2vw, 92px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+    h1 span {
+      color: var(--gold2);
+      text-shadow: 0 0 54px rgba(216,183,102,.2);
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 34px 0 42px;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px);
+      border-left: 2px solid var(--line);
+      padding-left: 22px;
+    }
+    .portrait {
+      align-self: center;
+      justify-self: end;
+      width: min(460px, 100%);
+      aspect-ratio: 4 / 5;
+      margin-left: clamp(-108px, -7vw, -42px);
+      margin-bottom: -4px;
+      position: relative;
+      z-index: 1;
+      opacity: .82;
+      overflow: hidden;
+      border: 1px solid rgba(215,221,229,.13);
+      background: rgba(16,23,32,.76);
+      box-shadow:
+        0 0 0 1px rgba(216,183,102,.08) inset,
+        -54px 0 96px rgba(7,10,14,.78),
+        0 28px 80px rgba(0,0,0,.35);
+    }
+    .portrait::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(216,183,102,.18);
+      z-index: 2;
+    }
+    .portrait::after {
+      content: "PRIVATE MANUAL";
+      position: absolute;
+      left: 24px;
+      bottom: 22px;
+      z-index: 3;
+      color: rgba(216,183,102,.84);
+      font: 600 11px/1 "IBM Plex Mono", monospace;
+      letter-spacing: .26em;
+      text-shadow: 0 2px 14px rgba(0,0,0,.9);
+    }
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 15%;
+      filter: grayscale(.12) contrast(1.03) saturate(.82);
+    }
+    .portrait .fade {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(to top, rgba(5,7,10,.78), transparent 48%),
+        linear-gradient(to right, rgba(7,10,14,.82), rgba(7,10,14,.16) 38%, transparent 68%);
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 170px));
+      gap: 1px;
+      max-width: 560px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .meta div { background: rgba(10,15,21,.92); padding: 18px; }
+    .meta strong {
+      display: block;
+      color: var(--gold2);
+      font: 600 24px/1.1 "IBM Plex Mono", monospace;
+      margin-bottom: 7px;
+    }
+    .meta small {
+      color: var(--faint);
+      font: 500 10px/1.4 "IBM Plex Mono", monospace;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    section { padding: 88px clamp(22px, 7vw, 88px); }
+    .inner { max-width: 980px; margin: 0 auto; }
+    .label {
+      color: var(--gold);
+      font: 600 11px/1.4 "IBM Plex Mono", monospace;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .lead {
+      max-width: 760px;
+      margin: 0 0 44px;
+      color: var(--muted);
+      font-size: 19px;
+    }
+    .manuals { display: grid; gap: 14px; }
+    .manual {
+      background: linear-gradient(180deg, rgba(21,29,39,.96), rgba(10,15,21,.96));
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .manual::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--silver), var(--gold), transparent);
+      opacity: .45;
+    }
+    .manual-head {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+    .num {
+      display: grid;
+      place-items: center;
+      color: rgba(216,183,102,.22);
+      border-right: 1px solid var(--line);
+      font: 600 clamp(48px, 8vw, 74px)/1 "IBM Plex Mono", monospace;
+    }
+    .manual-title { padding: 28px clamp(22px, 5vw, 38px); }
+    .manual-title small {
+      display: block;
+      color: var(--gold);
+      font: 600 10px/1 "IBM Plex Mono", monospace;
+      letter-spacing: .24em;
+      margin-bottom: 10px;
+    }
+    .manual-title h2 {
+      margin: 0;
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.35;
+    }
+    .manual-body { padding: 34px clamp(22px, 5vw, 38px) 38px; }
+    .manual-body p { margin: 0 0 24px; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--line);
+      background: rgba(6,10,14,.55);
+      margin: 22px 0;
+    }
+    th, td {
+      border-bottom: 1px solid rgba(216,183,102,.12);
+      border-right: 1px solid rgba(216,183,102,.12);
+      padding: 15px 16px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--gold2);
+      background: rgba(216,183,102,.07);
+      font-weight: 700;
+    }
+    td { color: var(--muted); }
+    tr:last-child td { border-bottom: 0; }
+    th:last-child, td:last-child { border-right: 0; }
+    .formula {
+      display: grid;
+      gap: 12px;
+      margin: 24px 0;
+      padding: 22px;
+      border: 1px solid rgba(215,221,229,.16);
+      background: rgba(6,10,14,.46);
+    }
+    .line {
+      color: var(--muted);
+      border-left: 2px solid rgba(216,183,102,.36);
+      padding: 12px 0 12px 18px;
+    }
+    .line strong { color: var(--text); }
+    .checklist {
+      display: grid;
+      gap: 10px;
+      margin-top: 22px;
+      counter-reset: item;
+    }
+    .check {
+      counter-increment: item;
+      display: grid;
+      grid-template-columns: 44px 1fr 54px;
+      gap: 14px;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid rgba(216,183,102,.13);
+      background: rgba(7,10,14,.62);
+      color: var(--muted);
+    }
+    .check::before {
+      content: counter(item, decimal-leading-zero);
+      color: var(--gold);
+      font: 600 12px/1 "IBM Plex Mono", monospace;
+    }
+    .box {
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(216,183,102,.44);
+      background: rgba(216,183,102,.04);
+    }
+    .locked {
+      margin-top: 28px;
+      border: 1px solid rgba(216,183,102,.22);
+      background: rgba(216,183,102,.06);
+      padding: 20px;
+      color: var(--muted);
+    }
+    .locked strong { color: var(--text); }
+    .cta {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(216,183,102,.12), transparent 28rem),
+        linear-gradient(180deg, var(--panel), #070a0e);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .cta h2 {
+      margin: 0 0 18px;
+      max-width: 760px;
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.25;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 34px;
+      max-width: 680px;
+    }
+    .btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 72px;
+      padding: 17px 20px;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: rgba(7,10,14,.78);
+      transition: border-color .2s, transform .2s;
+    }
+    .btn:hover { border-color: rgba(215,221,229,.42); transform: translateY(-2px); }
+    .btn-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(216,183,102,.25);
+      background: rgba(216,183,102,.06);
+      color: var(--gold2);
+    }
+    .btn-icon svg { width: 20px; height: 20px; display: block; }
+    .btn span { color: var(--gold); font: 600 11px/1 "IBM Plex Mono", monospace; letter-spacing: .18em; }
+    .btn strong { display: block; margin-top: 6px; color: var(--text); }
+    footer {
+      padding: 28px clamp(22px, 7vw, 88px);
+      color: var(--faint);
+      font: 400 12px/1.8 "IBM Plex Mono", monospace;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 760px) {
+      .hero { min-height: 86svh; grid-template-columns: 1fr; padding-top: 76px; }
+      .copy { padding-right: 0; }
+      .copy::after { display: none; }
+      .portrait { justify-self: start; width: min(340px, 100%); order: -1; margin: 34px 0 0; opacity: .78; }
+      .meta, .buttons { grid-template-columns: 1fr; }
+      .manual-head { grid-template-columns: 78px 1fr; }
+      .manual-title { padding: 22px 18px; }
+      .manual-body { padding: 26px 18px; }
+      .check { grid-template-columns: 36px 1fr 42px; padding: 13px; }
+      th, td { padding: 12px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="copy">
+        <div class="brand">PRIVATE SOCIAL MANUAL</div>
+        <h1>開口前，<br><span>先確認你沒有給對方壓力</span></h1>
+        <p>一張零壓力街搭檢查表，幫你用真誠、禮貌、可拒絕的方式開始對話。真正高質感的開場，不是話術多漂亮，而是讓對方一開始就感到安全。</p>
+        <div class="meta">
+          <div><strong>01</strong><small>情境安全</small></div>
+          <div><strong>15s</strong><small>短句開場</small></div>
+          <div><strong>3s</strong><small>拒絕訊號</small></div>
+        </div>
+      </div>
+      <figure class="portrait" aria-label="個人形象照">
+        <img src="portrait-v2.png" alt="個人形象照">
+        <span class="fade"></span>
+      </figure>
+    </header>
+
+    <section>
+      <div class="inner">
+        <div class="label">PUBLIC TOOL / LIFE MANUAL</div>
+        <p class="lead">街搭第一步不是開場白，而是判斷：這個時刻、這個距離、這個環境，對方會不會感到被打擾或被困住。</p>
+        <div class="manuals">
+          <article class="manual">
+            <div class="manual-head">
+              <div class="num">01</div>
+              <div class="manual-title">
+                <small>MANUAL 01 / 使用前檢查</small>
+                <h2>適不適合開口</h2>
+              </div>
+            </div>
+            <div class="manual-body">
+              <p>不是看到喜歡就衝上去。先看對方狀態，再決定要不要開口，這一步決定了你是禮貌互動，還是造成壓力。</p>
+              <table>
+                <thead><tr><th>可以考慮開口</th><th>不建議開口</th></tr></thead>
+                <tbody>
+                  <tr><td>對方步伐慢、像在閒逛</td><td>對方走很快、明顯趕時間</td></tr>
+                  <tr><td>對方在等人、看手機、停留中</td><td>對方戴耳機、低頭避開互動</td></tr>
+                  <tr><td>書店、市集、咖啡店外等開放場景</td><td>電梯、巷弄、夜路等壓迫空間</td></tr>
+                  <tr><td>白天、人多、開放環境</td><td>對方單獨且環境封閉</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="manual">
+            <div class="manual-head">
+              <div class="num">02</div>
+              <div class="manual-title">
+                <small>MANUAL 02 / 正確使用方式</small>
+                <h2>怎麼開口不造成壓力</h2>
+              </div>
+            </div>
+            <div class="manual-body">
+              <p>重點不是背稿，而是「短、真誠、可拒絕」。先表明來意，再給對方離開的權利。</p>
+              <div class="formula">
+                <div class="line"><strong>不好意思，打擾一下。</strong></div>
+                <div class="line">我知道這有點突然，但我剛剛注意到你的＿＿＿＿很有特色。</div>
+                <div class="line">如果不過來打個招呼，我可能會有點後悔。</div>
+                <div class="line"><strong>如果你現在不方便也沒關係。</strong></div>
+              </div>
+              <table>
+                <thead><tr><th>觀察點</th><th>比較好的說法</th></tr></thead>
+                <tbody>
+                  <tr><td>穿搭</td><td>你的穿搭很有自己的風格。</td></tr>
+                  <tr><td>氣質</td><td>你給人的感覺很舒服。</td></tr>
+                  <tr><td>書 / 咖啡 / 展覽</td><td>我剛好也對這個有興趣。</td></tr>
+                  <tr><td>場景</td><td>你也常來這附近嗎？</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="manual">
+            <div class="manual-head">
+              <div class="num">03</div>
+              <div class="manual-title">
+                <small>MANUAL 03 / 維護週期</small>
+                <h2>什麼時候要立刻收尾</h2>
+              </div>
+            </div>
+            <div class="manual-body">
+              <p>懂得停，比懂得講更重要。只要對方有不自在，你的任務不是說服，而是收尾。</p>
+              <table>
+                <thead><tr><th>對方反應</th><th>你該怎麼做</th></tr></thead>
+                <tbody>
+                  <tr><td>身體往後退</td><td>立刻停止推進。</td></tr>
+                  <tr><td>眼神一直找出口</td><td>簡短收尾離開。</td></tr>
+                  <tr><td>回答很短、沒有反問</td><td>不要繼續追問。</td></tr>
+                  <tr><td>說在趕時間</td><td>祝福後離開。</td></tr>
+                  <tr><td>說不方便 / 有伴侶</td><td>接受，不辯解。</td></tr>
+                </tbody>
+              </table>
+              <div class="checklist">
+                <div class="check">這個場景對方會不會感到被堵住？<span class="box"></span></div>
+                <div class="check">我是不是從正面偏側邊接近，而不是從背後嚇人？<span class="box"></span></div>
+                <div class="check">我的開場能不能在 15 秒內講完？<span class="box"></span></div>
+                <div class="check">我有沒有先給對方拒絕的空間？<span class="box"></span></div>
+                <div class="check">對方只要露出不自在，我能不能立刻收尾？<span class="box"></span></div>
+              </div>
+              <div class="locked"><strong>LIVE ONLY：</strong>實際街搭情境示範、不同場景開口差異、交換聯絡方式後第一句訊息，保留到直播或社群拆解。</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="inner">
+        <div class="label">PRIVATE SIGNAL / LIVE UNLOCK</div>
+        <h2>你已經拿到檢查表，下一步是練出自然又有分寸的開場。</h2>
+        <p class="lead">如果你常常不知道怎麼自然開口，先不要急著背話術。你真正需要的是一套判斷分寸的方法：什麼時候可以開口，什麼時候該停，怎麼讓對方知道你沒有壓力。</p>
+        <div class="buttons">
+          <a class="btn" href="https://www.tiktok.com/@stock60s?_r=1&_t=ZS-96qAIhkMUTv" target="_blank" rel="noopener">
+            <div class="btn-main">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.7a4.9 4.9 0 0 1-3.8-4.3V2h-3.5v13.7a2.9 2.9 0 1 1-2.1-2.8V9.3a6.4 6.4 0 1 0 5.6 6.3V8.8a8.2 8.2 0 0 0 4.8 1.5V6.8c-.3 0-.7 0-1-.1Z"/></svg>
+              </span>
+              <div><span>LIVE</span><strong>TikTok 直播</strong></div>
+            </div>
+            <b>→</b>
+          </a>
+          <a class="btn" href="https://www.instagram.com/xiaostock60s" target="_blank" rel="noopener">
+            <div class="btn-main">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <div><span>INSTAGRAM</span><strong>Instagram</strong></div>
+            </div>
+            <b>→</b>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      PRIVATE SOCIAL MANUAL / 本頁內容強調真誠、禮貌與尊重界線。任何互動都應以對方安全感與意願為優先，不造成壓力、不糾纏、不強迫。
+    </footer>
+  </main>
+</body>
+</html>
